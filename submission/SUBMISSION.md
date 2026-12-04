@@ -4,7 +4,7 @@
 
 - **Live site:** https://haqdaar.pages.dev
 - **Repo:** https://github.com/pswapnajit/haqdaar
-- **Video:** https://youtu.be/Un_1B3GKJc4 (SJ PATRA, public, 1:40, captions burned in, OpenAI cedar narration). The earlier uncaptioned upload https://youtu.be/au92uhGhz7E is now unlisted.
+- **Video:** https://youtu.be/tVz6u07VPhU (SJ PATRA, public, 1:40, captions burned in, narrated by Swapnajit). The earlier AI-narrated uploads https://youtu.be/Un_1B3GKJc4 and https://youtu.be/au92uhGhz7E are now unlisted.
 - **Devpost story:** see STORY.md (the text on Devpost, organised by the judging criteria).
 
 ## Project name
