@@ -3,72 +3,183 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Haqdaar · what your family is entitled to</title>
+  <title>Haqdaar · every scheme your family is owed</title>
   <meta name="description" content="Describe your family once. Four government-scheme desks, each its own open agentic website, check their published rules for you, and each sees only the facts it needs.">
+  <meta name="theme-color" content="#f1f7c8">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="front.css">
   <script type="module" src="front-page.js"></script>
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <header class="masthead">
+  <header class="topbar">
     <div class="wrap">
-      <p class="dept">Open agentic web demo · India</p>
-      <h1>Haqdaar <span class="hi" lang="hi">हक़दार</span></h1>
-      <p class="tagline">Describe your family once. Four scheme desks, each its own agentic website, check their published rules for you, and each one sees only the facts it needs.</p>
+      <a class="wordmark" href="#top">haqdaar</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#family">Family card</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#assistant">Assistant</a>
+        <a href="https://github.com/pswapnajit/haqdaar">GitHub</a>
+        <a class="btn small" href="#family" data-sample>Try a sample family</a>
+      </nav>
     </div>
   </header>
-  <p class="demo-banner"><strong>Demo.</strong> Not a government website. The desks are built from the departments' published rules as of {{rules_as_of}}, and every rule links to its official source. The department decides every application.</p>
-  <main class="wrap">
-    <section id="family" aria-labelledby="family-heading">
-      <h2 id="family-heading">1. Your family card</h2>
-      <p>Fill in what you know and leave the rest as "Not sure". Use relations ("mother", "son, 12"), never names. The card stays in this tab and is gone when you close it.</p>
-      <form id="family-form" class="check-form"></form>
-    </section>
 
-    <section id="desks" aria-labelledby="board-heading">
-      <h2 id="board-heading">2. What the desks say</h2>
-      <div id="board" aria-live="polite">Loading the desks' rules…</div>
-    </section>
-
-    <section id="privacy" aria-labelledby="receipt-heading">
-      <h2 id="receipt-heading">3. Privacy receipt</h2>
-      <p>Each desk publishes which facts its rules read, and gets only those. This table updates as you fill in the card.</p>
-      <div class="table-wrap"><table id="receipt" class="receipt"></table></div>
-    </section>
-
-    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Or just tell the assistant</h2>
-      <p>Say something like "My mother is 64 and widowed, my father is 67, we are BPL and have 2 acres in my father's name." The assistant fills in the card, then asks each desk's own agent, on that desk's site. Before each desk is contacted you see exactly what will be sent, and you can say no. Every verdict a desk reports is checked again here against that desk's published rules.</p>
-      <p class="assistant-note">Your messages go to the AI provider shown in AI model settings: by default Haqdaar's own route to Claude Haiku, with a daily limit. Each desk's agent runs in this browser too.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The card and the check above still work.</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="pill">Open agentic web · 4 desks, each its own website</p>
+          <h1>Every scheme your family is owed. Ask once.</h1>
+          <p class="lede">Describe your family one time. Four government-scheme desks check their published rules for you: pensions, farm income, health cover and insurance. Each desk sees only the facts it needs, and every answer is checked again here.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#family" data-sample>Try a sample family</a>
+            <a class="btn light arrow" href="#assistant">Tell the assistant</a>
+          </div>
+          <p class="hero-note"><span>Free, no sign-up</span><span>Relations, never names</span><span>Nothing stored</span></p>
         </div>
-        <div data-ns-slot="settings"></div>
+        <div class="hero-art"><img src="art/hero.svg" alt="" width="540" height="440"></div>
       </div>
     </section>
 
-    <section id="how" aria-labelledby="how-heading">
-      <h2 id="how-heading">How it works</h2>
-      <ol class="how">
-        <li><strong>Rules as data.</strong> Each desk publishes its department's eligibility rules as <code>desk.json</code>: every condition with its reason and official source. Anyone can read, audit or reuse them.</li>
-        <li><strong>A desk is an agentic website.</strong> Each desk has its own page, its own agent network and an action bridge that any agent site can call. Its check runs the published rules on the desk's own origin.</li>
-        <li><strong>Data minimisation by design.</strong> A desk's check takes only the facts its rules read; its input schema rejects anything else, names included. This page sends each desk only those facts.</li>
-        <li><strong>Trust, but verify.</strong> When a desk's agent answers, this page runs the same published rules and flags any verdict that differs.</li>
-        <li><strong>Build your own desk.</strong> The <a href="https://github.com/pswapnajit/haqdaar">Haqdaar desk kit</a> turns one rules file into a complete open agentic website: <code>node kit/make_desk.mjs desk.json --out site</code>.</li>
-      </ol>
-      <dl class="agent-facts">
-        <dt>This site's network</dt><dd><code>{{network_url}}</code> · <a href="agent-manifest.json">agent-manifest.json</a></dd>
-        {{desk_rows}}
-      </dl>
+    <section class="stats" aria-label="At a glance">
+      <div class="wrap">
+        <div class="stat"><b>4 desks</b><span>each its own agentic website and agent</span></div>
+        <div class="stat"><b>{{scheme_count}} schemes</b><span>pensions, farm income, health, insurance, savings</span></div>
+        <div class="stat"><b>0 names</b><span>sent to any desk, by design of its schema</span></div>
+        <div class="stat"><b>100%</b><span>of desk verdicts re-checked against published rules</span></div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>From one family card to every scheme you're owed.</h2>
+          <p class="lede">Agents carry the questions. Published rules make the decisions.</p>
+        </div>
+        <div class="steps">
+          <article class="card step"><span class="num">1</span><img src="art/step_card.svg" alt=""><h3>Describe your family</h3><p>Fill in the card, or just tell the assistant. Relations only, like "mother, 64". Nothing leaves this tab until you say so.</p></article>
+          <article class="card step"><span class="num">2</span><img src="art/step_filter.svg" alt=""><h3>Each desk gets only its facts</h3><p>The farmer desk never learns an age. The health desk never learns about poverty status. You approve every request first.</p></article>
+          <article class="card step"><span class="num">3</span><img src="art/step_desk.svg" alt=""><h3>Desks answer for themselves</h3><p>Each desk's own agent runs its department's published rules, on its own website, with its own code.</p></article>
+          <article class="card step"><span class="num">4</span><img src="art/step_verify.svg" alt=""><h3>Every verdict re-checked</h3><p>This page runs each desk's published rules again and flags any answer that differs. An AI never decides who qualifies.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="family" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Step 1</p>
+          <h2>Your family card.</h2>
+          <p class="lede">Fill in what you know and leave the rest as "Not sure". A desk that needs a missing fact will ask for it.</p>
+        </div>
+        <form id="family-form" class="check-form card" aria-label="Family card"></form>
+      </div>
+    </section>
+
+    <section id="desks" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Step 2</p>
+          <h2 id="board-heading">What the desks say.</h2>
+        </div>
+        <div id="board" aria-live="polite">Loading the desks' rules…</div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Step 3</p>
+          <h2>Your privacy receipt.</h2>
+          <p class="lede">Each desk publishes which facts its rules read, and is told only those. This updates as you fill in the card.</p>
+        </div>
+        <div class="card receipt-wrap"><table id="receipt" class="receipt"></table></div>
+      </div>
+    </section>
+
+    <section id="assistant" class="dark assistant-band assistant">
+      <div class="wrap">
+        <div class="grid">
+          <div>
+            <p class="eyebrow">Or just say it</p>
+            <h2 id="assistant-heading">Tell the assistant about your family.</h2>
+            <p class="lede">It fills in the card, then asks each desk's own agent, on that desk's website. Before any desk is contacted you see exactly what will be sent, and you can say no.</p>
+            <p class="assistant-note fine" style="color:#8f959c">Messages go to the AI provider in AI model settings: by default Haqdaar's free route to Claude Haiku, with a daily limit. Each desk's agent runs in this browser too.</p>
+          </div>
+          <div class="try" aria-label="Try saying">
+            <button type="button" data-say="My mother is 64 and widowed, my father is 67, we are BPL and have 2 acres in my father's name. What can we get?">My mother is 64 and widowed, my father is 67, we are BPL and have 2 acres in my father's name. What can we get?</button>
+            <button type="button" data-say="I'm a 29 year old woman with a bank account, never paid income tax. My daughter is 6, no Sukanya account yet. My father is 72.">I'm a 29 year old woman with a bank account, never paid income tax. My daughter is 6, no Sukanya account yet. My father is 72.</button>
+            <button type="button" data-say="Which desks did you ask, and what did each one see?">Which desks did you ask, and what did each one see?</button>
+          </div>
+        </div>
+        <div class="assistant-shell">
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The card and the check above still work.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="web" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Built on the open agentic web</p>
+          <h2>Five websites. One web of agents.</h2>
+          <p class="lede">Every desk publishes its rules as data and its agent network for any site to call. Build your own desk from one rules file with the <a href="https://github.com/pswapnajit/haqdaar">Haqdaar desk kit</a>.</p>
+        </div>
+        <div class="net-grid">
+          <div class="card net"><img src="favicon.svg" alt=""><b>Haqdaar</b><code>{{network_url}}</code><a href="agent-manifest.json">agent-manifest.json</a></div>
+          {{desk_rows}}
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Questions</p>
+          <h2>Good to know.</h2>
+        </div>
+        <div class="faq">
+          <div class="card"><h3>Is this a government website?</h3><p>No. Haqdaar is a demo built from the departments' published rules as of {{rules_as_of}}. Every rule links to its official source, and the department decides every application.</p></div>
+          <div class="card"><h3>What happens to my family's details?</h3><p>The card lives only in this browser tab. Each desk is told only the facts its rules read, after you approve the exact request. No names, Aadhaar or phone numbers, ever.</p></div>
+          <div class="card"><h3>Can the AI get eligibility wrong?</h3><p>The AI never decides. Each desk runs its published rules, and this page runs them again and flags any answer that differs.</p></div>
+          <div class="card"><h3>Does it work without AI?</h3><p>Yes. Press "Check all four desks" and the page runs every desk's published rules itself, right in your browser.</p></div>
+          <div class="card"><h3>Can I add a desk for my state's schemes?</h3><p>Yes. Write the scheme's rules as one <code>desk.json</code> file and the kit builds a complete agentic website from it: <code>node kit/make_desk.mjs desk.json --out site</code>.</p></div>
+          <div class="card"><h3>Why do some schemes say "check the official list"?</h3><p>Some schemes, like PM-JAY family cover, depend on government lists no website can see. The desk tells you where and how to check, instead of guessing.</p></div>
+        </div>
+        <div class="cta">
+          <img src="art/mascot.svg" alt="" width="168" height="153">
+          <h2>Find what your family is owed.</h2>
+          <p>Three generations, one card, four desks, and an answer you can check.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#family" data-sample>Try a sample family</a>
+            <a class="btn light arrow" href="#assistant">Tell the assistant</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
   <footer class="wrap footer">
-    <p>Haqdaar is an open-source demo for the Open Agentic Web challenge. <a href="https://github.com/pswapnajit/haqdaar">Source and desk kit</a> (MIT). The browser runtime is nsdeploy's (Apache 2.0). Scheme facts come from myScheme, the NSAP, PM-KISAN and NHA portals; check the official source before you apply.</p>
+    <div>
+      <a class="wordmark" href="#top">haqdaar</a>
+      <p>An open-source demo for the Open Agentic Web challenge. Not a government website. Code MIT; browser runtime by nsdeploy (Apache 2.0).</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/pswapnajit/haqdaar">GitHub</a>
+      <a href="agent-manifest.json">Agent manifest</a>
+      <a href="https://github.com/cognizant-ai-labs/agentic-web">Agentic web spec</a>
+    </nav>
   </footer>
 </body>
 </html>

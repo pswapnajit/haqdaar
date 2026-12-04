@@ -118,9 +118,9 @@ export class DeskPage {
     list.replaceChildren(...desk.schemes.map((scheme) => h("article", { class: "scheme" },
       h("h3", {}, scheme.short),
       h("p", { class: "scheme-name" }, scheme.name),
-      h("p", { class: "benefit" }, (scheme.benefit || [])[0]?.text || ""),
+      h("p", { class: "benefit" }, (scheme.benefit || []).at(-1)?.text || ""),
       h("details", {},
-        h("summary", {}, "Who qualifies"),
+        h("summary", {}, "Who qualifies, in plain words"),
         h("ul", {},
           (scheme.requires || []).map((rule) => h("li", {}, rule.fail)),
           (scheme.excludes || []).map((rule) => h("li", { class: "exclusion" }, rule.reason)),
@@ -163,13 +163,15 @@ export class DeskPage {
     const household = h("fieldset", { class: "household" }, h("legend", {}, "Household"),
       fields.household.map((name) => DeskPage.control(name, "household")));
     const people = h("div", { id: "people" });
-    const add = h("button", { type: "button", class: "secondary" }, "Add a person");
+    const add = h("button", { type: "button", class: "secondary" }, "+ Add a person");
     add.addEventListener("click", () => DeskPage.addPerson(people, fields.person));
     form.replaceChildren(...[
       fields.household.length ? household : null,
       fields.person.length ? people : null,
-      fields.person.length ? add : null,
-      h("button", { type: "submit" }, "Check")].filter(Boolean));
+      h("div", { class: "form-actions" },
+        fields.person.length ? add : null,
+        h("span", { class: "spacer" }),
+        h("button", { type: "submit" }, "Check eligibility"))].filter(Boolean));
     if (fields.person.length) DeskPage.addPerson(people, fields.person);
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -232,15 +234,20 @@ export class DeskPage {
   static showAnswer(answer) {
     const order = { eligible: 0, check: 1, need_info: 2, not_eligible: 3 };
     const results = [...answer.results].sort((a, b) => order[a.verdict] - order[b.verdict]);
+    const eligible = results.filter((r) => r.verdict === "eligible").length;
     document.querySelector("#check-result").replaceChildren(
-      h("h3", {}, "Result"),
+      h("div", { class: "board-summary" },
+        h("span", { class: "big" }, `${eligible} eligible`, h("small", {}, `of ${results.length} checks at this desk`))),
       h("ul", { class: "results" }, results.map((r) => h("li", { class: `result ${r.verdict}` },
         h("span", { class: "badge" }, VERDICT_LABEL[r.verdict]),
-        h("strong", {}, `${r.short}`), r.who === "household" ? " (family)" : ` for ${r.who}`,
-        r.benefit ? h("div", {}, r.benefit) : null,
+        h("strong", {}, r.short), r.who === "household" ? " · whole family" : ` · ${r.who}`,
+        r.verdict === "eligible" && r.benefit ? h("div", { class: "benefit" }, r.benefit) : null,
         r.why.length ? h("div", { class: "why" }, r.why.join(" ")) : null,
-        r.questions.length ? h("div", { class: "why" }, r.questions.map((q) => q.question).join(" ")) : null))),
+        r.questions.length ? h("div", { class: "why" }, r.questions.map((q) => q.question).join(" ")) : null,
+        r.verdict === "eligible" ? h("div", { class: "links" }, h("a", { href: r.apply.url, target: "_blank", rel: "noopener" }, "Where to apply"), " · ",
+          h("a", { href: r.source, target: "_blank", rel: "noopener" }, "Official rule")) : null))),
       h("p", { class: "fine" }, answer.note));
+    document.querySelector("#check-result").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   /**

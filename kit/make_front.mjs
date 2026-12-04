@@ -166,7 +166,7 @@ function manifest(desks, router) {
       available: false,
       reason: "This is a static bundle; a public MCP facade requires an application host.",
     },
-    theme: { primary: "#3b2f63" },
+    theme: { primary: "#111315" },
     linking: {
       protocol: "nsdeploy-link/v1",
       exports: [{ network: NETWORK, front_man: FRONT, aliases: [NETWORK, FRONT], url: NETWORK }],
@@ -216,7 +216,7 @@ async function main() {
     desks.push({
       id: d.id, covers: d.covers, desk, name: desk.name, theme: desk.theme,
       page: site, network_url, tool: toolName(network_url),
-      rules: `./desks/${d.id}.json`, live_rules: new URL("desk.json", site).href,
+      rules: `./desks/${d.id}.json`, live_rules: new URL("desk.json", site).href, icon: `art/desk_${d.id}.svg`,
     });
   }
   await rm(out, { recursive: true, force: true });
@@ -230,23 +230,29 @@ async function main() {
   for (const d of desks) await writeFile(path.join(out, "desks", `${d.id}.json`), JSON.stringify(d.desk, null, 2) + "\n");
   await writeFile(path.join(out, "haqdaar.json"), JSON.stringify({
     version: 1,
-    desks: desks.map(({ id, name, covers, theme, page, network_url, tool, rules, live_rules }) => ({ id, name, covers, theme, page, network_url, tool, rules, live_rules })),
+    desks: desks.map(({ id, name, covers, theme, page, network_url, tool, rules, live_rules, icon }) => ({ id, name, covers, theme, page, network_url, tool, rules, live_rules, icon })),
   }, null, 2) + "\n");
   const assistantCss = (await readFile(path.join(AGENTIFY, "templates", "assistant.css"), "utf8"))
-    .replace("--ns-primary: #2563eb;", "--ns-primary: #3b2f63;")
-    .replace("--ns-accent: #2563eb;", "--ns-accent: #b45309;");
+    .replace("--ns-font: system-ui, sans-serif;", "--ns-font: Inter, system-ui, sans-serif;")
+    .replace("--ns-primary: #2563eb;", "--ns-primary: #111315;")
+    .replace("--ns-accent: #2563eb;", "--ns-accent: #0b7a5d;")
+    .replace("--ns-border: #d0d7de;", "--ns-border: #e4e6e9;")
+    .replace("--ns-msgbg: #f6f8fa;", "--ns-msgbg: #f4f5f7;")
+    .replace("--ns-muted: #59636e;", "--ns-muted: #5f646b;");
   await writeFile(path.join(out, "front.css"), [
     await readFile(path.join(KIT, "style", "base.css"), "utf8"),
     await readFile(path.join(KIT, "style", "front.css"), "utf8"),
     assistantCss].join("\n"));
-  const deskRows = desks.map((d) => `<dt>${esc(d.name)}</dt><dd><a href="${esc(d.page)}">${esc(new URL(d.page).host)}</a> · network <code>${esc(d.network_url)}</code> · <a href="${esc(d.live_rules)}">desk.json</a></dd>`).join("\n        ");
+  const deskRows = desks.map((d) => `<div class="card net"><img src="${esc(d.icon)}" alt=""><b><a href="${esc(d.page)}">${esc(d.name)}</a></b><code>${esc(d.network_url)}</code><a href="${esc(d.live_rules)}">desk.json: the published rules</a></div>`).join("\n          ");
   const html = (await readFile(path.join(KIT, "front-site", "index.html"), "utf8"))
     .replace("{{desk_rows}}", deskRows)
     .replace("{{rules_as_of}}", esc(desks.map((d) => d.desk.rules_as_of).sort().at(-1)))
+    .replace("{{scheme_count}}", String(desks.reduce((n, d) => n + d.desk.schemes.length, 0)))
     .replace("{{network_url}}", esc(new URL(NETWORK, opts.base).href));
   if (/\{\{\w+\}\}/.test(html)) throw new Error("index.html has an unfilled placeholder");
   await writeFile(path.join(out, "index.html"), html);
-  await writeFile(path.join(out, "favicon.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3b2f63"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#fbbf24" text-anchor="middle">ह</text></svg>\n`);
+  await cp(path.join(KIT, "art"), path.join(out, "art"), { recursive: true, filter: (f) => !f.endsWith(".py") });
+  await cp(path.join(KIT, "art", "favicon.svg"), path.join(out, "favicon.svg"));
   await writeFile(path.join(out, `${NETWORK}.hocon`), networkHocon(desks, opts.model, await templatePartnerRules()));
   await writeFile(path.join(out, "agent-manifest.json"), JSON.stringify(manifest(desks, opts.router), null, 2) + "\n");
   await writeFile(path.join(out, "links.json"), JSON.stringify({ version: 1, networks: { [NETWORK]: {} } }, null, 2) + "\n");

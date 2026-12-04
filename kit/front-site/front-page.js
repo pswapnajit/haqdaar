@@ -37,6 +37,15 @@ export const VERDICT_LABEL = {
   check: "Check on the official list",
 };
 
+/** Short names for the privacy receipt. */
+const SHORT = {
+  age: "Ages", sex: "Sex", widowed: "Widowhood", disability_percent: "Disability", has_bank_account: "Bank accounts",
+  income_tax_payer_ever: "Tax history", bpl: "BPL status", cultivable_land_in_family_name: "Farmland",
+  any_member_income_tax_last_year: "Income tax last year", any_member_govt_employee: "Government jobs",
+  any_member_pension_10k: "Large pensions", any_member_practising_professional: "Professions",
+  any_member_constitutional_post: "Public office", ssy_accounts_open: "Sukanya accounts",
+};
+
 const VERDICT_ORDER = { eligible: 0, check: 1, need_info: 2, not_eligible: 3 };
 
 /** How each fact reads in a request to a desk. */
@@ -310,12 +319,12 @@ export class Haqdaar {
     const id = `${key}-${name}`;
     let input;
     if (field.type === "integer") {
-      input = h("input", { id, "data-field": name, type: "number", min: field.minimum, max: field.maximum, inputmode: "numeric", value: value ?? "" });
+      input = h("input", { id, "data-field": name, type: "number", min: field.minimum, max: field.maximum, inputmode: "numeric", value: value ?? "", class: value !== undefined ? "known" : null, placeholder: "Not sure" });
     } else {
       const options = field.type === "boolean"
         ? [["", "Not sure"], ["true", "Yes"], ["false", "No"]]
         : [["", "Not sure"], ...field.enum.map((v) => [v, v[0].toUpperCase() + v.slice(1)])];
-      input = h("select", { id, "data-field": name },
+      input = h("select", { id, "data-field": name, class: value !== undefined ? "known" : null },
         options.map(([v, label]) => h("option", { value: v, selected: String(value ?? "") === v }, label)));
     }
     return h("label", { for: id, class: "field" }, h("span", {}, field.label), input);
@@ -338,8 +347,9 @@ export class Haqdaar {
         fields.household.map((n) => Haqdaar.control(n, Haqdaar.card.household[n], "household"))),
       ...people,
       h("div", { class: "form-actions" },
-        h("button", { type: "button", class: "secondary", id: "add-person" }, "Add a person"),
+        h("button", { type: "button", class: "secondary", id: "add-person" }, "+ Add a person"),
         h("button", { type: "button", class: "secondary", id: "sample" }, "Try a sample family"),
+        h("span", { class: "spacer" }),
         h("button", { type: "submit" }, "Check all four desks")));
   }
 
@@ -383,40 +393,56 @@ export class Haqdaar {
     const board = document.querySelector("#board");
     if (!board) return;
     let eligible = 0;
+    let asked = 0;
     const cards = Haqdaar.config.desks.map((d) => {
       const answer = Haqdaar.answers[d.id];
       const live = Haqdaar.live[d.id];
       const results = answer ? [...answer.check.results].sort((a, b) => VERDICT_ORDER[a.verdict] - VERDICT_ORDER[b.verdict]) : [];
+      if (answer) asked += 1;
       eligible += results.filter((r) => r.verdict === "eligible").length;
       const shown = results.filter((r) => r.verdict !== "not_eligible");
       const hidden = results.filter((r) => r.verdict === "not_eligible");
       let status;
       if (!answer) status = h("p", { class: "status" }, "Not asked yet.");
-      else if (answer.by === "page") status = h("p", { class: "status" }, "Checked on this page with the desk's published rules (no AI).");
-      else if (answer.mismatches.length) status = h("p", { class: "status warn" }, `Answered by the desk's own agent. ${answer.mismatches.length} verdict(s) differed from its published rules; the board shows the rules' verdict.`);
-      else status = h("p", { class: "status ok" }, `Answered by the desk's own agent. All ${answer.agent.length} verdict(s) match its published rules ✓`);
-      return h("article", { class: "desk-card", style: `--desk: ${d.theme}` },
+      else if (answer.by === "page") status = h("p", { class: "status page" }, "Checked here with the desk's published rules, no AI.");
+      else if (answer.mismatches.length) status = h("p", { class: "status warn" }, `The desk's agent answered; ${answer.mismatches.length} verdict(s) differed from its published rules, so the board shows the rules' verdict.`);
+      else status = h("p", { class: "status ok" }, `The desk's own agent answered. All ${answer.agent.length} verdict(s) match its published rules.`);
+      return h("article", { class: "card desk-card" },
         h("header", {},
+          h("img", { src: d.icon, alt: "", width: 64, height: 64 }),
           h("h3", {}, h("a", { href: d.page, target: "_blank", rel: "noopener" }, d.name)),
           h("p", { class: "desk-meta" }, d.covers),
-          h("p", { class: "desk-meta" }, new URL(d.page).host, " · ",
-            live === true ? "live rules match ✓" : live === false ? "live rules changed: using the live copy" : `rules as of ${Haqdaar.desks[d.id].rules_as_of}`)),
+          h("p", { class: "desk-meta host" }, new URL(d.page).host, " · ",
+            live === true ? h("span", { class: "live" }, "live rules verified") : live === false ? "live rules changed: using the live copy" : `rules as of ${Haqdaar.desks[d.id].rules_as_of}`)),
         status,
-        shown.length ? h("ul", { class: "results" }, shown.map((r) => h("li", { class: `result ${r.verdict}` },
-          h("span", { class: "badge" }, VERDICT_LABEL[r.verdict]),
-          h("strong", {}, r.short), r.who === "household" ? " (family)" : ` for ${r.who}`,
-          r.verdict === "eligible" && r.benefit ? h("div", {}, r.benefit) : null,
-          r.verdict === "check" ? h("div", { class: "why" }, r.why.join(" ")) : null,
-          r.questions.length ? h("div", { class: "why" }, r.questions.map((q) => q.question).join(" ")) : null,
-          r.verdict === "eligible" ? h("div", { class: "why" }, h("a", { href: r.apply.url, target: "_blank", rel: "noopener" }, "Where to apply"), " · ",
-            h("a", { href: r.source, target: "_blank", rel: "noopener" }, "Official rule")) : null))) : null,
-        hidden.length ? h("details", { class: "fine" }, h("summary", {}, `Not eligible (${hidden.length})`),
-          h("ul", {}, hidden.map((r) => h("li", {}, `${r.short}${r.who === "household" ? "" : ` for ${r.who}`}: ${r.why.join(" ")}`)))) : null);
+        shown.length ? h("ul", { class: "results" }, shown.map((r) => Haqdaar.resultItem(r))) : null,
+        hidden.length ? h("details", {}, h("summary", {}, `Not eligible (${hidden.length})`),
+          h("ul", {}, hidden.map((r) => h("li", {}, h("strong", {}, r.short), `${r.who === "household" ? "" : ` for ${r.who}`}: ${r.why.join(" ")}`)))) : null);
     });
-    const summary = Object.keys(Haqdaar.answers).length
-      ? h("p", { class: "board-summary" }, `${eligible} scheme${eligible === 1 ? "" : "s"} this family looks eligible for, from ${Object.keys(Haqdaar.answers).length} desk${Object.keys(Haqdaar.answers).length === 1 ? "" : "s"}.`)
-      : h("p", { class: "board-summary fine" }, "Fill in the family card, then press Check all four desks, or tell the assistant about your family.");
-    board.replaceChildren(summary, h("div", { class: "desk-grid" }, cards));
+    const all = Object.values(Haqdaar.answers).flatMap((a) => a.check.results);
+    const count = (v) => all.filter((r) => r.verdict === v).length;
+    const head = asked
+      ? h("div", { class: "board-summary" },
+        h("span", { class: "big" }, `${eligible} scheme${eligible === 1 ? "" : "s"}`, h("small", {}, `this family looks eligible for, from ${asked} desk${asked === 1 ? "" : "s"}`)),
+        h("span", { class: "tally" },
+          h("span", { class: "badge t-ok" }, `${eligible} eligible`),
+          count("need_info") ? h("span", { class: "badge t-ask" }, `${count("need_info")} need a fact`) : null,
+          count("check") ? h("span", { class: "badge t-chk" }, `${count("check")} to check on a list`) : null))
+      : h("div", { class: "card board-empty" }, h("img", { src: "art/step_desk.svg", alt: "" }),
+        h("p", {}, "No desk has been asked yet. Fill in the family card and press ", h("strong", {}, "Check all four desks"), ", try a sample family, or tell the assistant about your family."));
+    board.replaceChildren(head, h("div", { class: "desk-grid" }, cards));
+  }
+
+  /** One verdict line. */
+  static resultItem(r) {
+    return h("li", { class: `result ${r.verdict}` },
+      h("span", { class: "badge" }, VERDICT_LABEL[r.verdict]),
+      h("strong", {}, r.short), r.who === "household" ? " · whole family" : ` · ${r.who}`,
+      r.verdict === "eligible" && r.benefit ? h("div", { class: "benefit" }, r.benefit) : null,
+      r.verdict === "check" ? h("div", { class: "why" }, r.why.join(" ")) : null,
+      r.questions.length ? h("div", { class: "why" }, r.questions.map((q) => q.question).join(" ")) : null,
+      r.verdict === "eligible" ? h("div", { class: "links" }, h("a", { href: r.apply.url, target: "_blank", rel: "noopener" }, "Where to apply"), " · ",
+        h("a", { href: r.source, target: "_blank", rel: "noopener" }, "Official rule")) : null);
   }
 
   /** The privacy receipt: per desk, what it gets and what it never sees. */
@@ -425,10 +451,16 @@ export class Haqdaar {
     if (!table) return;
     const rows = Haqdaar.config.desks.map((d) => {
       const p = Haqdaar.packet(d.id);
+      const told = p.text ? p.text.replace(/^Check this family: /, "") : "";
       return h("tr", {},
-        h("th", { scope: "row" }, d.name),
-        h("td", {}, p.text ? p.text.replace(/^Check this family: /, "") : h("span", { class: "fine" }, "Nothing yet")),
-        h("td", {}, p.kept.length ? p.kept.map((n) => FIELDS[n].label).join("; ") : h("span", { class: "fine" }, "—")));
+        h("th", { scope: "row" }, h("span", {}, h("img", { src: d.icon, alt: "" }), d.name)),
+        h("td", { "data-label": "What it is told" }, p.shared.length
+          ? [h("div", { class: "chips" }, p.shared.map((n) => h("span", { class: "chip told", title: FIELDS[n].label }, SHORT[n] || FIELDS[n].label))),
+            h("p", { class: "told-text" }, `“${told}”`)]
+          : h("span", { class: "none" }, "Nothing yet")),
+        h("td", { "data-label": "What it never sees" }, p.kept.length
+          ? h("div", { class: "chips" }, p.kept.map((n) => h("span", { class: "chip kept", title: FIELDS[n].label }, SHORT[n] || FIELDS[n].label)))
+          : h("span", { class: "none" }, "—")));
     });
     table.replaceChildren(
       h("thead", {}, h("tr", {}, h("th", {}, "Desk"), h("th", {}, "What it is told"), h("th", {}, "What it never sees"))),
@@ -468,7 +500,7 @@ export class Haqdaar {
       const t = event.target;
       if (t.id === "sample") {
         Haqdaar.trySample();
-        document.querySelector("#board-heading")?.scrollIntoView({ behavior: "smooth" });
+        document.querySelector("#desks")?.scrollIntoView({ behavior: "smooth" });
       } else if (t.id === "add-person") {
         Haqdaar.readForm();
         Haqdaar.card.people.push({ who: `person ${Haqdaar.card.people.length + 1}` });
@@ -483,11 +515,28 @@ export class Haqdaar {
       }
     });
     if (location.hash === "#sample") Haqdaar.trySample();
+    for (const el of document.querySelectorAll("[data-sample]")) {
+      el.addEventListener("click", (event) => {
+        event.preventDefault();
+        Haqdaar.trySample();
+        document.querySelector("#desks")?.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+    for (const el of document.querySelectorAll("[data-say]")) {
+      el.addEventListener("click", () => {
+        const input = document.querySelector("#ns-input");
+        if (!input) return;
+        input.value = el.dataset.say;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        document.querySelector("#ns-send")?.click();
+        document.querySelector(".assistant-shell")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       Haqdaar.readForm();
       Haqdaar.checkAll();
-      document.querySelector("#board-heading")?.scrollIntoView({ behavior: "smooth" });
+      document.querySelector("#desks")?.scrollIntoView({ behavior: "smooth" });
     });
   }
 }

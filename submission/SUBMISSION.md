@@ -53,6 +53,7 @@ It works without AI too: "Check all four desks" runs every desk's published rule
 - **Multi-site networks.** The front agent's tools are the four desks' network URLs, with `link_labels`, `allowed_peers` and a closed peer policy. That is exactly the runtime's four-partner limit. All four desks pass `check_partner.mjs` from the live front.
 - **Trust, but verify.** The front's `record_desk_answer` action re-runs each desk's live `desk.json` (fetched with CORS) and flags any mismatch.
 - **Publisher-funded inference.** A Cloudflare Worker gives the sites a free default route, so visitors can try them without a key. It translates the runtime's OpenAI-style streaming calls to Claude Haiku 5.5 through the Anthropic SDK. It serves only the Haqdaar origins, with per-visitor and daily caps. Visitors can bring their own key instead.
+- **Design.** A friendly, light design with hand-drawn illustrations made for Haqdaar: a family card, one icon per desk, step pictures and a mascot. All of it is SVG generated from code (`kit/art/draw.py`), so it stays small and crisp. Every page works on a phone, and each result card says plainly: eligible, need one more fact, or check on the official list.
 - **Hosting.** Static hosting on Cloudflare Pages, with 21 tests across the rules engine, schemas, the front's minimisation and verification logic, and the router's translation.
 
 ## Challenges we ran into
@@ -78,6 +79,7 @@ The agentic web works best when agents carry requests and rules carry decisions.
 javascript, html, css, neuro-san, agentic-web runtime (nsdeploy), cloudflare-pages, cloudflare-workers, durable-objects, anthropic-sdk, claude-haiku, json-schema
 
 ## Screenshots (in this folder)
+0. `0-hero.png`: the front page (use as the thumbnail).
 1. `1-family-card.png`: the family card with the sample family.
 2. `2-desks-board.png`: the four desks' answers.
 3. `3-privacy-receipt.png`: what each desk was told and never saw.
@@ -97,7 +99,7 @@ javascript, html, css, neuro-san, agentic-web runtime (nsdeploy), cloudflare-pag
 **[0:00–0:15] Show the top of haqdaar.pages.dev.**
 "India has hundreds of welfare schemes, but millions of families who qualify never claim them. This is Haqdaar. You describe your family once, and four government-scheme desks check their rules for you. Each desk is its own agentic website."
 
-**[0:15–0:45] Scroll to the assistant. Type: "My mother is 64 and widowed, my father is 67, we are BPL and have 2 acres in my father's name. What can we get?" and press Enter.**
+**[0:15–0:45] Scroll to the dark "Tell the assistant about your family" band. Click the first example, "My mother is 64 and widowed, my father is 67, we are BPL and have 2 acres in my father's name. What can we get?" (it sends itself).**
 "I just tell the assistant about my family. It fills in the family card on the page, with relations only and no names. Now it wants to contact the pension desk. This card shows exactly what will be sent: only the facts that desk's rules read. I allow it."
 (Click **Allow** on each card as it appears.)
 "The farmer desk gets only the land fact. It never learns anyone's age."
@@ -107,9 +109,9 @@ javascript, html, css, neuro-san, agentic-web runtime (nsdeploy), cloudflare-pag
 (Point at the eligible cards: old-age pension, widow pension, PM-KISAN.)
 
 **[1:15–1:35] Scroll to the privacy receipt.**
-"This privacy receipt shows what each desk was told, and in red, what it never saw."
+"This privacy receipt shows what each desk was told, and, crossed out, what it never saw."
 
-**[1:35–1:55] Click the "Social Pension Desk" link to open haqdaar-pension.pages.dev. Scroll to "For other agentic websites".**
+**[1:35–1:55] Click the "Social Pension Desk" link to open haqdaar-pension.pages.dev. Scroll to "Call this desk."**
 "Every desk publishes its rules as data, and any agent site can call it. I built a kit that turns one rules file into a complete open agentic website, so a state or an NGO can add their own desk. Haqdaar: what your family is entitled to."
 
 **Before you upload, check:**

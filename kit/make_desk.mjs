@@ -171,7 +171,7 @@ function manifest(desk, router) {
       available: false,
       reason: "This is a static bundle; a public MCP facade requires an application host.",
     },
-    theme: { primary: desk.theme },
+    theme: { primary: "#111315" },
     linking: {
       protocol: "nsdeploy-link/v1",
       exports: [{ network: desk.network, front_man: desk.front, aliases: [desk.network, desk.front], url: desk.network }],
@@ -219,16 +219,6 @@ function headers(desk) {
 }
 
 /**
- * A small favicon in the desk's colors.
- *
- * :param desk: The rules document.
- * :return: SVG text.
- */
-function favicon(desk) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${desk.theme}"/><path d="M18 34l9 9 19-21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>\n`;
-}
-
-/**
  * Build the desk site.
  */
 async function main() {
@@ -255,9 +245,17 @@ async function main() {
   }
   await writeFile(path.join(out, "desk.json"), JSON.stringify(desk, null, 2) + "\n");
   const assistantCss = (await readFile(path.join(AGENTIFY, "templates", "assistant.css"), "utf8"))
-    .replace("--ns-primary: #2563eb;", `--ns-primary: ${desk.theme};`)
-    .replace("--ns-accent: #2563eb;", `--ns-accent: ${desk.accent};`);
-  await writeFile(path.join(out, "desk.css"), (await readFile(path.join(KIT, "style", "base.css"), "utf8")) + "\n" + assistantCss);
+    .replace("--ns-font: system-ui, sans-serif;", "--ns-font: Inter, system-ui, sans-serif;")
+    .replace("--ns-primary: #2563eb;", "--ns-primary: #111315;")
+    .replace("--ns-accent: #2563eb;", "--ns-accent: #0b7a5d;")
+    .replace("--ns-border: #d0d7de;", "--ns-border: #e4e6e9;")
+    .replace("--ns-msgbg: #f6f8fa;", "--ns-msgbg: #f4f5f7;")
+    .replace("--ns-muted: #59636e;", "--ns-muted: #5f646b;");
+  await writeFile(path.join(out, "desk.css"), [
+    await readFile(path.join(KIT, "style", "base.css"), "utf8"),
+    await readFile(path.join(KIT, "style", "front.css"), "utf8"),
+    assistantCss].join("\n"));
+  await cp(path.join(KIT, "art"), path.join(out, "art"), { recursive: true, filter: (f) => !f.endsWith(".py") });
   await writeFile(path.join(out, "index.html"), fill(await readFile(path.join(site, "index.html"), "utf8"), {
     name: desk.name,
     department: desk.department,
@@ -267,8 +265,14 @@ async function main() {
     accent: desk.accent,
     haqdaar_url: opts.haqdaar,
     network_url: new URL(desk.network, base).href,
+    desk_id: desk.id,
+    short_name: desk.name.replace(/ Desk$/, ""),
+    scheme_count: desk.schemes.length,
+    scheme_plural: desk.schemes.length === 1 ? "" : "s",
+    scheme_names: desk.schemes.map((s) => s.short).join(", "),
+    fact_count: deskFields(desk).household.length + deskFields(desk).person.length,
   }));
-  await writeFile(path.join(out, "favicon.svg"), favicon(desk));
+  await cp(path.join(KIT, "art", "favicon.svg"), path.join(out, "favicon.svg"));
   await writeFile(path.join(out, `${desk.network}.hocon`), networkHocon(desk, opts.model));
   await writeFile(path.join(out, "agent-manifest.json"), JSON.stringify(manifest(desk, opts.router), null, 2) + "\n");
   await writeFile(path.join(out, "links.json"), JSON.stringify({ version: 1, networks: { [desk.network]: {} } }, null, 2) + "\n");
