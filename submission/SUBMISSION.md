@@ -4,7 +4,7 @@
 
 - **Live site:** https://haqdaar.pages.dev
 - **Repo:** https://github.com/pswapnajit/haqdaar
-- **Video:** YOUTUBE_TBD. It must be public, under 2 minutes, show the browser, and use your own voice with no music.
+- **Video:** https://youtu.be/au92uhGhz7E (SJ PATRA, public, 1:40, OpenAI cedar narration)
 
 ## Project name
 Haqdaar: what your family is entitled to

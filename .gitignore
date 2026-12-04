@@ -4,3 +4,8 @@ dist/
 .dev.vars
 .DS_Store
 submission/*-full.png
+video/*.mp4
+video/*.webm
+video/*.wav
+video/*.m4a
+video/raw/

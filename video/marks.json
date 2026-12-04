@@ -1,0 +1,70 @@
+[
+ {
+  "name": "hero",
+  "t": 3.792
+ },
+ {
+  "name": "how",
+  "t": 10.634
+ },
+ {
+  "name": "assistant",
+  "t": 17.949
+ },
+ {
+  "name": "asked",
+  "t": 21.011
+ },
+ {
+  "name": "consent1",
+  "t": 26.32
+ },
+ {
+  "name": "consent2",
+  "t": 28.611
+ },
+ {
+  "name": "consent3",
+  "t": 30.908
+ },
+ {
+  "name": "consent4",
+  "t": 33.21
+ },
+ {
+  "name": "allowed-all",
+  "t": 33.704
+ },
+ {
+  "name": "verified",
+  "t": 44.819
+ },
+ {
+  "name": "answer",
+  "t": 50.835
+ },
+ {
+  "name": "board",
+  "t": 52.846
+ },
+ {
+  "name": "receipt",
+  "t": 64.195
+ },
+ {
+  "name": "desk",
+  "t": 72.635
+ },
+ {
+  "name": "for-agents",
+  "t": 83.776
+ },
+ {
+  "name": "web",
+  "t": 90.71
+ },
+ {
+  "name": "end",
+  "t": 96.525
+ }
+]
