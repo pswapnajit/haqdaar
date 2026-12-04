@@ -9,3 +9,4 @@ video/*.webm
 video/*.wav
 video/*.m4a
 video/raw/
+video/vo/
