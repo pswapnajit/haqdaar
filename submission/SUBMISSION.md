@@ -4,7 +4,8 @@
 
 - **Live site:** https://haqdaar.pages.dev
 - **Repo:** https://github.com/pswapnajit/haqdaar
-- **Video:** https://youtu.be/au92uhGhz7E (SJ PATRA, public, 1:40, OpenAI cedar narration)
+- **Video:** https://youtu.be/Un_1B3GKJc4 (SJ PATRA, public, 1:40, captions burned in, OpenAI cedar narration). The earlier uncaptioned upload https://youtu.be/au92uhGhz7E is now unlisted.
+- **Devpost story:** see STORY.md (the text on Devpost, organised by the judging criteria).
 
 ## Project name
 Haqdaar: what your family is entitled to
