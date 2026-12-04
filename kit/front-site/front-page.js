@@ -339,6 +339,7 @@ export class Haqdaar {
       ...people,
       h("div", { class: "form-actions" },
         h("button", { type: "button", class: "secondary", id: "add-person" }, "Add a person"),
+        h("button", { type: "button", class: "secondary", id: "sample" }, "Try a sample family"),
         h("button", { type: "submit" }, "Check all four desks")));
   }
 
@@ -434,6 +435,25 @@ export class Haqdaar {
       h("tbody", {}, rows));
   }
 
+  /** A sample family for a first look: three generations, one farm. */
+  static SAMPLE = {
+    household: { bpl: true, cultivable_land_in_family_name: true, any_member_income_tax_last_year: false, any_member_govt_employee: false, any_member_pension_10k: false, any_member_practising_professional: false, any_member_constitutional_post: false, ssy_accounts_open: 0 },
+    people: [
+      { who: "me", age: 34, sex: "male", has_bank_account: true, income_tax_payer_ever: false, disability_percent: 0 },
+      { who: "mother", age: 66, sex: "female", widowed: true, disability_percent: 0 },
+      { who: "grandfather", age: 81, sex: "male", widowed: true, disability_percent: 0 },
+      { who: "daughter", age: 7, sex: "female" },
+    ],
+  };
+
+  /** Fill the card with the sample family and run every desk's rules. */
+  static trySample() {
+    Haqdaar.card = structuredClone(Haqdaar.SAMPLE);
+    Haqdaar.renderForm();
+    Haqdaar.changed(false);
+    Haqdaar.checkAll();
+  }
+
   /** Wire the form and draw everything. */
   static async start() {
     await Haqdaar.load();
@@ -446,7 +466,10 @@ export class Haqdaar {
     });
     form.addEventListener("click", (event) => {
       const t = event.target;
-      if (t.id === "add-person") {
+      if (t.id === "sample") {
+        Haqdaar.trySample();
+        document.querySelector("#board-heading")?.scrollIntoView({ behavior: "smooth" });
+      } else if (t.id === "add-person") {
         Haqdaar.readForm();
         Haqdaar.card.people.push({ who: `person ${Haqdaar.card.people.length + 1}` });
         Haqdaar.renderForm();
@@ -459,6 +482,7 @@ export class Haqdaar {
         Haqdaar.changed(false);
       }
     });
+    if (location.hash === "#sample") Haqdaar.trySample();
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       Haqdaar.readForm();
