@@ -1,0 +1,22 @@
+name = "haqdaar-llm"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+MODEL = "claude-haiku-5-5"
+MAX_TOKENS = "2048"
+CALLS_PER_VISITOR_PER_DAY = "120"
+CALLS_PER_DAY = "1500"
+ALLOWED_ORIGINS = "https://haqdaar.pages.dev,https://haqdaar-pension.pages.dev,https://haqdaar-kisan.pages.dev,https://haqdaar-health.pages.dev,https://haqdaar-finance.pages.dev"
+
+[[durable_objects.bindings]]
+name = "LEDGER"
+class_name = "Ledger"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Ledger"]
+
+[observability]
+enabled = true

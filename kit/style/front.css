@@ -1,0 +1,21 @@
+
+/* Haqdaar front page */
+.masthead .hi { font-weight: 500; opacity: 0.8; margin-left: 6px; }
+.form-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.check-form fieldset.person .link { align-self: end; justify-self: start; }
+.board-summary { font-size: 1.1rem; font-weight: 600; }
+.desk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.desk-card { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--desk, var(--theme)); border-radius: 10px; padding: 14px 16px; }
+.desk-card h3 { margin: 0; font-size: 1.1rem; }
+.desk-card h3 a { color: var(--desk, var(--theme)); text-decoration: none; }
+.desk-card .desk-meta { margin: 2px 0; color: var(--muted); font-size: 0.82rem; }
+.desk-card .status { margin: 10px 0 6px; font-size: 0.9rem; }
+.desk-card .status.ok { color: var(--ok); font-weight: 600; }
+.desk-card .status.warn { color: #9f1239; font-weight: 600; }
+.desk-card .results { margin: 6px 0; }
+.table-wrap { overflow-x: auto; }
+.receipt { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 0.92rem; }
+.receipt th, .receipt td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.receipt thead th { background: #f5f1ea; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.receipt td:last-child { color: #9f1239; }
+.how li { margin-bottom: 8px; max-width: 75ch; }

@@ -1,0 +1,45 @@
+{
+  "id": "health",
+  "name": "Health Cover Desk",
+  "department": "National Health Authority: Ayushman Bharat PM-JAY",
+  "tagline": "Free hospital treatment up to ₹5 lakh a year under Ayushman Bharat PM-JAY.",
+  "network": "pmjay_health_desk",
+  "front": "health_desk",
+  "host": "haqdaar-health.pages.dev",
+  "theme": "#1e3a8a",
+  "accent": "#2563eb",
+  "rules_as_of": "2026-12-04",
+  "note": "Cover under 70 depends on lists the department holds (SECC 2011 and state lists), so this desk cannot settle it from facts alone. The official check takes a ration card or Aadhaar number, on the department's own site.",
+  "schemes": [
+    {
+      "id": "ayushman_vay_vandana",
+      "name": "Ayushman Vay Vandana card (AB PM-JAY for senior citizens)",
+      "short": "Senior health cover (70+)",
+      "per": "person",
+      "benefit": [
+        { "text": "Free treatment in empanelled hospitals up to ₹5 lakh a year, whatever the family's income" }
+      ],
+      "requires": [
+        { "test": { "age": { ">=": 70 } }, "fail": "The Ayushman Vay Vandana card is for people aged 70 and above (age as in Aadhaar)." }
+      ],
+      "documents": ["Aadhaar card (age is taken from Aadhaar)", "Mobile number for OTP (Aadhaar e-KYC)"],
+      "apply": { "text": "Enrol with Aadhaar e-KYC in the Ayushman app or on the beneficiary portal, or at an empanelled hospital. Helpline 14555.", "url": "https://beneficiary.nha.gov.in/" },
+      "source": "https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf"
+    },
+    {
+      "id": "pmjay_family",
+      "name": "Ayushman Bharat PM-JAY family cover",
+      "short": "Family health cover",
+      "per": "household",
+      "when_met": "check",
+      "met_note": "Under 70, cover depends on whether the family is on the SECC 2011 or state beneficiary lists. Check on the department's site with a ration card or Aadhaar number.",
+      "benefit": [
+        { "text": "Free treatment in empanelled hospitals up to ₹5 lakh a year per family, if the family is on the list" }
+      ],
+      "requires": [],
+      "documents": [],
+      "apply": { "text": "Search by ration card or Aadhaar number on the beneficiary portal, or ask at an empanelled hospital's Ayushman desk. Helpline 14555.", "url": "https://beneficiary.nha.gov.in/" },
+      "source": "https://nha.gov.in/PM-JAY"
+    }
+  ]
+}

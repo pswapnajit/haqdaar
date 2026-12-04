@@ -1,0 +1,37 @@
+{
+  "id": "kisan",
+  "name": "Farmer Income Support Desk",
+  "department": "Ministry of Agriculture and Farmers Welfare: PM-KISAN",
+  "tagline": "₹6,000 a year for landholding farmer families, under PM-KISAN.",
+  "network": "pm_kisan_desk",
+  "front": "kisan_desk",
+  "host": "haqdaar-kisan.pages.dev",
+  "theme": "#14532d",
+  "accent": "#15803d",
+  "rules_as_of": "2026-12-04",
+  "note": "PM-KISAN counts a family as husband, wife and minor children. If any of them falls in an exclusion, the whole family is excluded. The state verifies land records and Aadhaar before payment, and e-KYC is required.",
+  "schemes": [
+    {
+      "id": "pm_kisan",
+      "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      "short": "Farmer income support",
+      "per": "household",
+      "benefit": [
+        { "text": "₹6,000 a year per family, in three instalments of ₹2,000, paid straight into the bank account" }
+      ],
+      "requires": [
+        { "test": { "cultivable_land_in_family_name": true }, "fail": "PM-KISAN is for families with cultivable land recorded in a family member's name." }
+      ],
+      "excludes": [
+        { "test": { "any_member_constitutional_post": true }, "reason": "Families with a present or former constitutional post holder, minister, MP, MLA, MLC, mayor or district panchayat chair are excluded." },
+        { "test": { "any_member_govt_employee": true }, "reason": "Families with a serving or retired government, PSU or local body employee are excluded (Multi Tasking Staff, Class IV and Group D are not)." },
+        { "test": { "any_member_pension_10k": true }, "reason": "Families with a pensioner getting ₹10,000 a month or more are excluded (retired Multi Tasking Staff, Class IV and Group D are not)." },
+        { "test": { "any_member_income_tax_last_year": true }, "reason": "Families in which someone paid income tax in the last assessment year are excluded." },
+        { "test": { "any_member_practising_professional": true }, "reason": "Families with a registered, practising doctor, engineer, lawyer, chartered accountant or architect are excluded." }
+      ],
+      "documents": ["Aadhaar card", "Land holding papers", "Savings bank account"],
+      "apply": { "text": "Register on the PM-KISAN portal (New Farmer Registration) or at a Common Service Centre, then complete e-KYC.", "url": "https://pmkisan.gov.in/" },
+      "source": "https://www.myscheme.gov.in/schemes/pm-kisan"
+    }
+  ]
+}

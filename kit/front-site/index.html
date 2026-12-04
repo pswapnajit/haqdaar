@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haqdaar · what your family is entitled to</title>
+  <meta name="description" content="Describe your family once. Four government-scheme desks, each its own open agentic website, check their published rules for you, and each sees only the facts it needs.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="front.css">
+  <script type="module" src="front-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="dept">Open agentic web demo · India</p>
+      <h1>Haqdaar <span class="hi" lang="hi">हक़दार</span></h1>
+      <p class="tagline">Describe your family once. Four scheme desks, each its own agentic website, check their published rules for you, and each one sees only the facts it needs.</p>
+    </div>
+  </header>
+  <p class="demo-banner"><strong>Demo.</strong> Not a government website. The desks are built from the departments' published rules as of {{rules_as_of}}, and every rule links to its official source. The department decides every application.</p>
+  <main class="wrap">
+    <section id="family" aria-labelledby="family-heading">
+      <h2 id="family-heading">1. Your family card</h2>
+      <p>Fill in what you know and leave the rest as "Not sure". Use relations ("mother", "son, 12"), never names. The card stays in this tab and is gone when you close it.</p>
+      <form id="family-form" class="check-form"></form>
+    </section>
+
+    <section id="desks" aria-labelledby="board-heading">
+      <h2 id="board-heading">2. What the desks say</h2>
+      <div id="board" aria-live="polite">Loading the desks' rules…</div>
+    </section>
+
+    <section id="privacy" aria-labelledby="receipt-heading">
+      <h2 id="receipt-heading">3. Privacy receipt</h2>
+      <p>Each desk publishes which facts its rules read, and gets only those. This table updates as you fill in the card.</p>
+      <div class="table-wrap"><table id="receipt" class="receipt"></table></div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Or just tell the assistant</h2>
+      <p>Say something like "My mother is 64 and widowed, my father is 67, we are BPL and have 2 acres in my father's name." The assistant fills in the card, then asks each desk's own agent, on that desk's site. Before each desk is contacted you see exactly what will be sent, and you can say no. Every verdict a desk reports is checked again here against that desk's published rules.</p>
+      <p class="assistant-note">Your messages go to the AI provider shown in AI model settings: by default Haqdaar's own route to Claude Haiku, with a daily limit. Each desk's agent runs in this browser too.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The card and the check above still work.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works</h2>
+      <ol class="how">
+        <li><strong>Rules as data.</strong> Each desk publishes its department's eligibility rules as <code>desk.json</code>: every condition with its reason and official source. Anyone can read, audit or reuse them.</li>
+        <li><strong>A desk is an agentic website.</strong> Each desk has its own page, its own agent network and an action bridge that any agent site can call. Its check runs the published rules on the desk's own origin.</li>
+        <li><strong>Data minimisation by design.</strong> A desk's check takes only the facts its rules read; its input schema rejects anything else, names included. This page sends each desk only those facts.</li>
+        <li><strong>Trust, but verify.</strong> When a desk's agent answers, this page runs the same published rules and flags any verdict that differs.</li>
+        <li><strong>Build your own desk.</strong> The <a href="https://github.com/pswapnajit/haqdaar">Haqdaar desk kit</a> turns one rules file into a complete open agentic website: <code>node kit/make_desk.mjs desk.json --out site</code>.</li>
+      </ol>
+      <dl class="agent-facts">
+        <dt>This site's network</dt><dd><code>{{network_url}}</code> · <a href="agent-manifest.json">agent-manifest.json</a></dd>
+        {{desk_rows}}
+      </dl>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p>Haqdaar is an open-source demo for the Open Agentic Web challenge. <a href="https://github.com/pswapnajit/haqdaar">Source and desk kit</a> (MIT). The browser runtime is nsdeploy's (Apache 2.0). Scheme facts come from myScheme, the NSAP, PM-KISAN and NHA portals; check the official source before you apply.</p>
+  </footer>
+</body>
+</html>

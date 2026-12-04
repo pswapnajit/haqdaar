@@ -1,0 +1,69 @@
+{
+  "id": "pension",
+  "name": "Social Pension Desk",
+  "department": "Ministry of Rural Development: National Social Assistance Programme (NSAP)",
+  "tagline": "Old-age, widow and disability pensions under the National Social Assistance Programme.",
+  "network": "nsap_pension_desk",
+  "front": "pension_desk",
+  "host": "haqdaar-pension.pages.dev",
+  "theme": "#7c2d12",
+  "accent": "#c2410c",
+  "rules_as_of": "2026-12-04",
+  "note": "Amounts are the central government's share. Most states add their own top-up, so the pension paid is usually higher. The state's social welfare office decides each application.",
+  "schemes": [
+    {
+      "id": "ignoaps",
+      "name": "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
+      "short": "Old-age pension",
+      "per": "person",
+      "benefit": [
+        { "if": { "age": { ">=": 80 } }, "text": "₹500 a month (central share), paid into a bank or post office account" },
+        { "text": "₹200 a month (central share) until 79, then ₹500, paid into a bank or post office account" }
+      ],
+      "requires": [
+        { "test": { "age": { ">=": 60 } }, "fail": "The old-age pension starts at age 60." },
+        { "test": { "bpl": true }, "fail": "The old-age pension is for households below the poverty line (BPL)." }
+      ],
+      "documents": ["Application form", "Age proof (birth or school certificate; otherwise ration card or voter ID)", "BPL card or ration card", "Aadhaar number", "Bank or post office passbook", "Residence proof", "Affidavit that no other pension is received"],
+      "apply": { "text": "Apply at the block or municipal office, or online on the NSAP portal.", "url": "https://nsap.dord.gov.in/" },
+      "source": "https://www.myscheme.gov.in/schemes/nsap-ignoaps"
+    },
+    {
+      "id": "ignwps",
+      "name": "Indira Gandhi National Widow Pension Scheme (IGNWPS)",
+      "short": "Widow pension",
+      "per": "person",
+      "benefit": [
+        { "text": "₹300 a month (central share), paid into a bank or post office account" }
+      ],
+      "requires": [
+        { "test": { "sex": "female" }, "fail": "The widow pension is for widows." },
+        { "test": { "widowed": true }, "fail": "The widow pension is for widows who have not remarried." },
+        { "test": { "age": { ">=": 40 } }, "fail": "The widow pension starts at age 40." },
+        { "test": { "age": { "<=": 79 } }, "fail": "From age 80 the old-age pension pays ₹500 a month instead of the widow pension." },
+        { "test": { "bpl": true }, "fail": "The widow pension is for households below the poverty line (BPL)." }
+      ],
+      "documents": ["Husband's death certificate showing the widow's name", "BPL card", "Age proof (birth or school certificate; otherwise ration card or voter ID)", "Aadhaar number", "Bank or post office passbook"],
+      "apply": { "text": "Apply at the block or municipal office, or online on the NSAP portal.", "url": "https://nsap.dord.gov.in/" },
+      "source": "https://www.myscheme.gov.in/schemes/ignwps"
+    },
+    {
+      "id": "igndps",
+      "name": "Indira Gandhi National Disability Pension Scheme (IGNDPS)",
+      "short": "Disability pension",
+      "per": "person",
+      "benefit": [
+        { "if": { "age": { ">=": 80 } }, "text": "₹500 a month (central share), paid into a bank or post office account" },
+        { "text": "₹300 a month (central share) until 79, then ₹500, paid into a bank or post office account" }
+      ],
+      "requires": [
+        { "test": { "age": { ">=": 18 } }, "fail": "The disability pension starts at age 18." },
+        { "test": { "disability_percent": { ">=": 80 } }, "fail": "The disability pension needs a certified disability of 80% or more." },
+        { "test": { "bpl": true }, "fail": "The disability pension is for households below the poverty line (BPL)." }
+      ],
+      "documents": ["Disability certificate (80% or more) from the Chief Medical Officer, CHC or PHC", "BPL card", "Aadhaar card", "Age proof", "Passport-size photographs"],
+      "apply": { "text": "Apply at the block or municipal office, or online on the NSAP portal.", "url": "https://nsap.dord.gov.in/" },
+      "source": "https://www.myscheme.gov.in/schemes/igndps"
+    }
+  ]
+}

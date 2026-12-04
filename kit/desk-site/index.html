@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{name}} · {{department}}</title>
+  <meta name="description" content="{{tagline}} An open agentic website: any agent site can ask this desk, and its rules run in the visitor's own browser.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="desk.css">
+  <style>:root { --theme: {{theme}}; --accent: {{accent}}; }</style>
+  <script type="module" src="desk-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="dept">{{department}}</p>
+      <h1>{{name}}</h1>
+      <p class="tagline">{{tagline}}</p>
+    </div>
+  </header>
+  <p class="demo-banner"><strong>Demo desk.</strong> Built by <a href="{{haqdaar_url}}">Haqdaar</a> from the department's published rules, as of {{rules_as_of}}. Not a government website. Each rule links to its official source.</p>
+  <main class="wrap">
+    <section id="check" aria-labelledby="check-heading">
+      <h2 id="check-heading">Check a family</h2>
+      <p>Fill in what you know and leave the rest as "Not sure". The rules run here in your browser. Nothing is sent anywhere.</p>
+      <form id="check-form" class="check-form"></form>
+      <div id="check-result" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="schemes-heading">
+      <h2 id="schemes-heading">Schemes at this desk</h2>
+      <div id="scheme-list" class="scheme-list">Loading the rules…</div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the desk</h2>
+      <p>The desk's assistant answers from these rules and runs the same check for you.</p>
+      <p class="assistant-note">Your messages go to the AI provider shown in AI model settings. The rules and the check run in your browser.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The check above still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="for-agents" aria-labelledby="agents-heading">
+      <h2 id="agents-heading">For other agentic websites</h2>
+      <p>Any agent site can call this desk by its network URL. The desk's agent and its check run in that site's visitor's browser, on that visitor's AI provider. The check runs on this desk's origin, in a hidden frame, with this desk's own code. It reads only these facts:</p>
+      <ul id="reads" class="reads"></ul>
+      <dl class="agent-facts">
+        <dt>Network URL</dt><dd><code>{{network_url}}</code></dd>
+        <dt>Manifest</dt><dd><a href="agent-manifest.json">agent-manifest.json</a></dd>
+        <dt>Rules, as data</dt><dd><a href="desk.json">desk.json</a> (anyone can audit or reuse them)</dd>
+      </dl>
+      <details>
+        <summary>The check's input schema</summary>
+        <pre id="schema"></pre>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p>Part of <a href="{{haqdaar_url}}">Haqdaar</a>, an open agentic web demo. Made with the <a href="https://github.com/pswapnajit/haqdaar">Haqdaar desk kit</a> (MIT). The browser runtime is nsdeploy's (Apache 2.0).</p>
+  </footer>
+</body>
+</html>

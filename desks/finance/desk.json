@@ -1,0 +1,88 @@
+{
+  "id": "finance",
+  "name": "Jan Suraksha Desk",
+  "department": "Ministry of Finance: pension, insurance and savings schemes",
+  "tagline": "Atal Pension Yojana, ₹436 life cover, ₹20 accident cover and Sukanya Samriddhi for daughters.",
+  "network": "jan_suraksha_desk",
+  "front": "jan_suraksha_desk_agent",
+  "host": "haqdaar-finance.pages.dev",
+  "theme": "#581c87",
+  "accent": "#7e22ce",
+  "rules_as_of": "2026-12-04",
+  "note": "All four run through a bank or post office savings account, and premiums or contributions are auto-debited. Joining is voluntary.",
+  "schemes": [
+    {
+      "id": "apy",
+      "name": "Atal Pension Yojana (APY)",
+      "short": "Guaranteed pension from 60",
+      "per": "person",
+      "benefit": [
+        { "text": "A guaranteed pension of ₹1,000 to ₹5,000 a month from age 60, then to the spouse, by paying a small monthly amount until 60" }
+      ],
+      "requires": [
+        { "test": { "age": { ">=": 18 } }, "fail": "APY can be joined from age 18." },
+        { "test": { "age": { "<=": 40 } }, "fail": "APY can only be joined up to age 40." },
+        { "test": { "has_bank_account": true }, "fail": "APY needs the person's own bank or post office savings account." }
+      ],
+      "excludes": [
+        { "test": { "income_tax_payer_ever": true }, "reason": "Since 1 October 2022, anyone who is or has been an income tax payer cannot join APY." }
+      ],
+      "documents": ["Savings account (KYC comes from the account)", "Aadhaar and mobile number"],
+      "apply": { "text": "Ask the bank or post office where the savings account is, or join through net banking.", "url": "https://www.pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy" },
+      "source": "https://www.myscheme.gov.in/schemes/apy"
+    },
+    {
+      "id": "pmjjby",
+      "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+      "short": "₹2 lakh life cover for ₹436 a year",
+      "per": "person",
+      "benefit": [
+        { "text": "₹2 lakh life cover for death from any cause, for ₹436 a year auto-debited" }
+      ],
+      "requires": [
+        { "test": { "age": { ">=": 18 } }, "fail": "PMJJBY can be joined from age 18." },
+        { "test": { "age": { "<=": 50 } }, "fail": "PMJJBY can only be joined up to age 50." },
+        { "test": { "has_bank_account": true }, "fail": "PMJJBY needs the person's own bank or post office savings account." }
+      ],
+      "documents": ["Savings account", "Consent form for auto-debit"],
+      "apply": { "text": "Fill the consent form at the bank or post office, or through net banking.", "url": "https://www.jansuraksha.gov.in/" },
+      "source": "https://www.myscheme.gov.in/schemes/pmjjby"
+    },
+    {
+      "id": "pmsby",
+      "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+      "short": "₹2 lakh accident cover for ₹20 a year",
+      "per": "person",
+      "benefit": [
+        { "text": "₹2 lakh for accidental death or total disability (₹1 lakh for partial), for ₹20 a year auto-debited" }
+      ],
+      "requires": [
+        { "test": { "age": { ">=": 18 } }, "fail": "PMSBY can be joined from age 18." },
+        { "test": { "age": { "<=": 70 } }, "fail": "PMSBY covers people up to age 70." },
+        { "test": { "has_bank_account": true }, "fail": "PMSBY needs the person's own bank or post office savings account." }
+      ],
+      "documents": ["Savings account", "Consent form for auto-debit"],
+      "apply": { "text": "Fill the consent form at the bank or post office, or through net banking.", "url": "https://www.jansuraksha.gov.in/" },
+      "source": "https://www.myscheme.gov.in/schemes/pmsby"
+    },
+    {
+      "id": "ssy",
+      "name": "Sukanya Samriddhi Account (SSY)",
+      "short": "Savings account for a daughter under 10",
+      "per": "person",
+      "benefit": [
+        { "text": "A savings account in the girl's name at a government-set interest rate, tax-free, from ₹250 a year (up to ₹1.5 lakh a year)" }
+      ],
+      "requires": [
+        { "test": { "sex": "female" }, "fail": "Sukanya Samriddhi is for girls." },
+        { "test": { "age": { "<": 10 } }, "fail": "A Sukanya Samriddhi account must be opened before the girl turns 10." }
+      ],
+      "excludes": [
+        { "test": { "ssy_accounts_open": { ">=": 2 } }, "reason": "A family can open at most two Sukanya Samriddhi accounts (a third only for twins or triplets)." }
+      ],
+      "documents": ["Girl's birth certificate", "Parent or guardian's identity and address proof (Aadhaar, PAN)", "Photographs"],
+      "apply": { "text": "A parent or guardian opens it at a post office or an authorised bank branch.", "url": "https://www.indiapost.gov.in/" },
+      "source": "https://transformingindia.mygov.in/scheme/sukanya-samriddhi-yojana/"
+    }
+  ]
+}
